@@ -1,0 +1,35 @@
+---
+# Customises the traefik chart that k3s deploys from /var/lib/rancher/k3s/server/manifests/traefik.yaml.
+# The Gateway API CRDs come from k3s's traefik-crd chart, so they are not installed separately.
+apiVersion: helm.cattle.io/v1
+kind: HelmChartConfig
+metadata:
+  name: traefik
+  namespace: kube-system
+spec:
+  valuesContent: |-
+    providers:
+      kubernetesGateway:
+        enabled: true
+    # Chart creates GatewayClass "traefik" and Gateway "traefik-gateway" in kube-system.
+    # Listener ports must match traefik entrypoint ports (web=8000, websecure=8443), not the service ports.
+    gateway:
+      annotations:
+        # cert-manager creates a Certificate for every listener with a hostname and certificateRefs
+        cert-manager.io/cluster-issuer: letsencrypt-production
+      listeners:
+        web:
+          port: 8000
+          protocol: HTTP
+          namespacePolicy:
+            from: All
+        websecure:
+          port: 8443
+          protocol: HTTPS
+          hostname: "*.${SECRET_DEV_DOMAIN}"
+          mode: Terminate
+          certificateRefs:
+            - kind: Secret
+              name: wildcard-dev-domain-tls
+          namespacePolicy:
+            from: All
