@@ -108,6 +108,6 @@ spec:
             driver: jellyfin-cache.csi.io
             readOnly: true
             volumeAttributes:
-              server: jellyfin-cache.media.svc.cluster.local
+              server: jellyfin-cache.storage.svc.cluster.local
         globalMounts:
           - path: /mnt/media
