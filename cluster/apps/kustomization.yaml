@@ -24,3 +24,4 @@ resources:
   - ./monitoring/loki/ks.yaml
   - ./automation/home-assistant/ks.yaml
     # - ./utilities/nginx-test/ks.yaml
+  - ./storage/jellyfin-cache/ks.yaml
