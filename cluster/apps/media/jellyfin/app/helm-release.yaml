@@ -42,9 +42,9 @@ spec:
             fsGroup: 568
             fsGroupChangePolicy: "OnRootMismatch"
             supplementalGroups: [44, 109, 10000]
-          nodeSelector:
-            node-role.kubernetes.io/worker: "true"
-            intel.feature.node.kubernetes.io/gpu: "true"
+          # nodeSelector:
+          #   node-role.kubernetes.io/worker: "true"
+          #   intel.feature.node.kubernetes.io/gpu: "true"
         containers:
           main:
             image:
