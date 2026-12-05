@@ -15,4 +15,5 @@ resources:
   - bitnami.yaml
   - angelnu-helm-charts.yaml
   - metallb-charts.yaml
+  - cert-manager-charts.yaml
 #  - grafana-ocirepo.yaml

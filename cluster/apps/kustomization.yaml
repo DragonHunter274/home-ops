@@ -10,6 +10,7 @@ resources:
   - ./networking/unbound/ks.yaml
   - ./networking/powerdns-admin/ks.yaml
  # - ./networking/external-dns/ks.yaml
+  - ./networking/cert-manager/ks.yaml
   - ./storage/longhorn/ks.yaml
   - ./storage/openebs/ks.yaml
   #- ./storage/samba-operator/ks.yaml
