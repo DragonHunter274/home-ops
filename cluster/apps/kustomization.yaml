@@ -25,3 +25,4 @@ resources:
   - ./automation/home-assistant/ks.yaml
     # - ./utilities/nginx-test/ks.yaml
   - ./storage/jellyfin-cache/ks.yaml
+  - ./media/jellyfin/ks.yaml
