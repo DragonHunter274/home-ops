@@ -102,11 +102,6 @@ spec:
             secretName: *uri
     persistence:
       media:
-        existingClaim: media
-        globalMounts:
-          - path: /mnt/media
-            mountPropagation: HostToContainer
-      media-smb:
         type: custom
         volumeSpec:
           csi:
@@ -115,4 +110,4 @@ spec:
             volumeAttributes:
               server: jellyfin-cache.media.svc.cluster.local
         globalMounts:
-          - path: /mnt/media-smb
+          - path: /mnt/media
