@@ -18,7 +18,7 @@ spec:
   values:
     service:
       ui:
-        type: LoadBalancer
+        type: ClusterIP
       manager:
         type: LoadBalancer
     ingress:
