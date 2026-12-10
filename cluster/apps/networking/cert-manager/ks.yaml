@@ -4,6 +4,8 @@ kind: Kustomization
 metadata:
   name: cluster-networking-cert-manager
   namespace: flux-system
+  labels:
+    substitution.flux.home.arpa/enabled: "true"
 spec:
   path: ./cluster/apps/networking/cert-manager/app
   prune: true
