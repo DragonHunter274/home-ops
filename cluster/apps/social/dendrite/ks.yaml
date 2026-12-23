@@ -33,9 +33,6 @@ metadata:
   labels:
     substitution.flux.home.arpa/enabled: "true"
 spec:
-  # Keep suspended until the database dump has been restored (see README.md),
-  # otherwise dendrite initialises an empty schema and fresh jetstream state.
-  suspend: true
   dependsOn:
     - name: cluster-social-dendrite-db
   path: ./cluster/apps/social/dendrite/app
