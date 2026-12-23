@@ -1,0 +1,29 @@
+---
+apiVersion: postgresql.cnpg.io/v1
+kind: Cluster
+metadata:
+  name: dendrite-postgres
+  namespace: social
+spec:
+  instances: 1
+  primaryUpdateStrategy: unsupervised
+  imageName: ghcr.io/cloudnative-pg/postgresql:16.1
+  enableSuperuserAccess: true
+
+  storage:
+    storageClass: local-path
+    size: 5Gi
+
+  postgresql:
+    parameters:
+      max_connections: "200"
+      shared_buffers: 256MB
+
+  # Data was migrated from the hetzner defaultpg cluster (PG 14) via pg_dump/pg_restore,
+  # see cluster/apps/social/dendrite/README.md
+  bootstrap:
+    initdb:
+      database: dendrite
+      owner: dendrite
+      secret:
+        name: dendrite-postgres-secret

@@ -26,3 +26,5 @@ resources:
     # - ./utilities/nginx-test/ks.yaml
   - ./storage/jellyfin-cache/ks.yaml
   - ./media/jellyfin/ks.yaml
+  - ./social/dendrite/ks.yaml
+  - ./social/nginx-well-known/ks.yaml
