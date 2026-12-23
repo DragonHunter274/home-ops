@@ -19,3 +19,4 @@ spec:
         selector:
           dnsZones:
             - ${SECRET_DEV_DOMAIN}
+            - ${SECRET_MATRIX_DOMAIN}
